@@ -54,10 +54,12 @@ body {
 
 .container__img {
     margin: 1em 0 2em 0;
+    width: 100%;
 }
-
+/* ====================== */
 .container__botao {
     display: block;
+    position: relative;
     background-color: var(--botao-azul);
     color: var(--branco-principal);
     border-radius: 5px;
@@ -65,7 +67,12 @@ body {
     padding: 1em;
     text-decoration: none;
     margin-bottom: 1em;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    margin-left: 2px;
 }
+
+/* ====================== */
 
 .botao__secundario {
     background-color: transparent;
@@ -86,7 +93,7 @@ body {
 
 .secundario {
     align-items: center;
-    margin: 0 6em;
+    margin: 0 5%;
 }
 
 .secundario__img {
@@ -117,13 +124,21 @@ body {
     display: flex;
     flex-direction: column;
     text-align: center;
-    margin-top: 10em;
+    justify-content: space-between;
 }
 
 .dispositivos__plataformas {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    margin: 4em 12em;
+    display: flex;
+    margin: 4em 2%;
+    gap: 5%;
+}
+
+.plataformas__plataforma {
+    width: 30%;
+}
+
+.plataformas__img {
+    width: 100%;
 }
 
 .plataformas__texto {
@@ -159,4 +174,70 @@ body {
     color: var(--cinza-secundario);
     margin-top: 1.75em;
     text-align: center;
+}
+
+@media (max-width:770px) {
+    .principal {
+        background-image: none;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .secundario__img {
+        width: 50%;
+    }
+
+    .reverso {
+        display: flex;
+        flex-direction: column-reverse;
+    }
+
+    .descricao__texto {
+        margin-top: 1em;
+    }
+
+@media (max-width:425px) {
+    .container__caixa {
+        margin: 3%;
+    }
+
+    .container__descricao {
+        padding: 0;
+    }
+
+    .secundario__img {
+        width: 70%;
+    }
+
+    .descricao__titulo {
+        font-size: 2.5em;
+    }
+
+    .dispositivos__plataformas {
+        flex-direction: column;
+        align-items: center;
+        gap: 2em;
+    }
+
+    .plataformas__plataforma {
+        width: 50%;
+    }
+
+    .plataformas__texto {
+        text-align: center;
+    }
+
+    .rodape {
+        margin: 0 0 2em 0;
+        text-align: center;
+    }
+
+    .rodape__lista {
+        display: grid;
+        grid-template-columns: 50% 50%;
+    }
 }
